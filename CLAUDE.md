@@ -1,15 +1,17 @@
-# todolistai - RESTful Todo List API
+# todolistai - Full-Stack Todo List Application
 
 ## Project Information
 
 **Repository:** https://github.com/jan255/todolistai
-**Type:** Java RESTful API Application (JDK 21 / Corretto)
-**Status:** Prototype (Project Prototype Nr 1)
+**Type:** Java Full-Stack Application with RESTful API Backend and Vaadin Frontend (JDK 21 / Corretto)
+**Status:** POC/Prototype (Project Prototype Nr 1)
 **Created:** December 20, 2025
 
 ## Project Description
 
-A RESTful API to allow users to manage their to-do list with complete user authentication and authorization. This project goes beyond basic CRUD operations by implementing secure user management, token-based authentication, and proper access control.
+A full-stack todo list application featuring a RESTful API backend and a Vaadin framework frontend. The application allows users to manage their to-do list with complete user authentication and authorization.
+
+**This is a Proof of Concept (POC) project** designed for rapid development and testing with minimal dependencies. The focus is on demonstrating core functionality quickly without complex infrastructure setup. Data is stored in-memory for simplicity, making the application ready to run immediately without database configuration.
 
 ## Learning Goals
 
@@ -20,15 +22,27 @@ This project focuses on developing the following skills:
 - **CRUD Operations** - Complete Create, Read, Update, Delete functionality
 - **Error Handling** - Proper validation and error responses
 - **Security** - Password hashing, token authentication, authorization
+- **Frontend Development** - Building modern web UIs with Vaadin framework
+- **Full-Stack Integration** - Connecting frontend and backend components
 
 ## Technology Stack
 
+### Backend
 - **Language:** Java
 - **JDK Version:** 21 (Amazon Corretto)
+- **Database:** In-Memory Storage (HashMap-based or H2 in-memory mode)
+- **Authentication:** Token-based (JWT or custom token implementation)
+- **Approach:** Minimal dependencies for quick POC development
+
+### Frontend
+- **Framework:** Vaadin
+- **Language:** Java
+- **UI Components:** Vaadin Flow components
+
+### Development Tools
 - **IDE:** IntelliJ IDEA
 - **Version Control:** Git/GitHub
-- **Database:** TBD (PostgreSQL, MySQL, or H2 recommended)
-- **Authentication:** Token-based (JWT or custom token implementation)
+- **Build Tool:** Maven or Gradle
 
 ## API Endpoints
 
@@ -208,6 +222,34 @@ This project focuses on developing the following skills:
 
 **Success Response:** Status code `204 No Content`
 
+---
+
+## Frontend Architecture
+
+### Vaadin Framework
+
+The frontend is built using the Vaadin framework, a Java-based web framework for building modern web applications with a component-based architecture.
+
+#### Key Features
+- **Server-side rendering** - UI logic runs on the server in Java
+- **Component-based UI** - Reusable UI components with type-safe Java API
+- **Automatic client-server communication** - No need to write REST client code
+- **Responsive design** - Mobile-friendly layouts and components
+
+#### Main Views
+- **Login View** - User authentication interface
+- **Registration View** - New user registration form
+- **Todo List View** - Main todo management interface with:
+  - List of todos with pagination
+  - Create new todo form
+  - Edit/Delete actions for each todo
+  - Filter and search capabilities
+
+#### Integration with Backend
+- The Vaadin frontend will communicate with the RESTful API backend
+- Token-based authentication will be handled through HTTP headers
+- Proper error handling and user feedback for all API interactions
+
 ## Key Requirements
 
 ### Authentication & Authorization
@@ -225,10 +267,12 @@ This project focuses on developing the following skills:
 - Input data validation
 
 ### Data Management
+- **In-Memory Storage** - Data persists only during application runtime (POC approach)
+- HashMap-based data structures or H2 in-memory database
 - Pagination support for todo lists
 - Filtering capabilities
-- Proper database schema design
 - Data validation on all inputs
+- **Note:** Data will be lost on application restart (suitable for POC/testing)
 
 ## Development Guidelines
 
@@ -255,18 +299,26 @@ This project focuses on developing the following skills:
 
 ### Prerequisites
 - JDK 21 (Amazon Corretto recommended)
-- Database (PostgreSQL, MySQL, or H2)
 - IntelliJ IDEA or compatible IDE
 - Git
 - Maven or Gradle (build tool)
+- Node.js (required for Vaadin frontend build)
+
+**No database installation required** - Application uses in-memory storage for quick POC setup.
 
 ### Setup
 ```bash
 git clone https://github.com/jan255/todolistai.git
 cd todolistai
-# Configure database connection
 # Build and run the application
+# No database configuration needed - uses in-memory storage
 ```
+
+### Quick Start Benefits
+- **Zero database setup** - No database installation or configuration required
+- **Instant run** - Clone, build, and run immediately
+- **Minimal dependencies** - Focus on core functionality without infrastructure complexity
+- **Perfect for POC** - Quick iterations and testing without persistence overhead
 
 ## Backlog Management
 
@@ -314,4 +366,21 @@ GitHub: https://github.com/jan255
 
 ---
 
-**Note:** This is an active prototype project. Documentation will be updated as features are implemented and the project evolves.
+## POC Implementation Notes
+
+**Current Approach:**
+- In-memory data storage using HashMap or H2 in-memory mode
+- No database configuration required
+- Data resets on application restart
+- Optimized for quick development and testing
+
+**Future Enhancements (Post-POC):**
+If this POC is successful, the following enhancements could be considered:
+- Persistent database (PostgreSQL, MySQL, or file-based H2)
+- Data persistence across application restarts
+- Advanced caching strategies
+- Production-ready configuration management
+
+---
+
+**Note:** This is an active POC/prototype project designed for rapid development with minimal dependencies. Documentation will be updated as features are implemented and the project evolves.
