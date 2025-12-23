@@ -3,6 +3,7 @@
 ## Project Information
 
 **Repository:** https://github.com/jan255/todolistai
+**GitHub Project:** Prototyp projektu nr 1
 **Type:** Java Full-Stack Application with RESTful API Backend and Vaadin Frontend (JDK 21 / Corretto)
 **Status:** POC/Prototype (Project Prototype Nr 1)
 **Created:** December 20, 2025
@@ -294,6 +295,26 @@ The frontend is built using the Vaadin framework, a Java-based web framework for
 - Main branch: `main`
 - Commit messages should be clear and descriptive
 - Use meaningful branch names for features
+
+### GitHub Project Management
+- **Project Name:** Prototyp projektu nr 1
+- **Project Type:** GitHub Project Board
+- **Issue Management:** Every single issue MUST be linked to this GitHub project
+- **Workflow:** All tasks, features, and bugs should be tracked through issues in this project
+
+**Creating Issues:**
+When creating new issues:
+1. Create the issue with appropriate title and description
+2. Link the issue to the "Prototyp projektu nr 1" GitHub project
+3. Add relevant labels (feature, bug, enhancement, documentation, etc.)
+4. Set appropriate status in the project board
+
+**Issue Templates:**
+All issues should include:
+- Clear description of the task/feature/bug
+- Acceptance criteria or expected behavior
+- Reference to the GitHub project: "Prototyp projektu nr 1"
+- Any relevant technical details or dependencies
 
 ## Getting Started
 
