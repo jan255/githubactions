@@ -1,0 +1,46 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# VS Code
+.vscode/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Node (Vaadin frontend)
+node_modules/
+package-lock.json
+webpack.generated.js
+
+# Vaadin
+frontend/generated/
+pnpm-lock.yaml
+vite.generated.ts
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# H2 Database files (if file-based mode is used)
+*.db
+*.trace.db

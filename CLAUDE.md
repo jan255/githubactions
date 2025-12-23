@@ -4,13 +4,13 @@
 
 **Repository:** https://github.com/jan255/todolistai
 **GitHub Project:** Prototyp projektu nr 1
-**Type:** Java Full-Stack Application with RESTful API Backend and Vaadin Frontend (JDK 21 / Corretto)
+**Type:** Spring Boot Full-Stack Application with RESTful API Backend and Vaadin Frontend (JDK 21 / Corretto)
 **Status:** POC/Prototype (Project Prototype Nr 1)
 **Created:** December 20, 2025
 
 ## Project Description
 
-A full-stack todo list application featuring a RESTful API backend and a Vaadin framework frontend. The application allows users to manage their to-do list with complete user authentication and authorization.
+A full-stack todo list application built with Spring Boot, featuring a RESTful API backend and a Vaadin framework frontend. The application allows users to manage their to-do list with complete user authentication and authorization.
 
 **This is a Proof of Concept (POC) project** designed for rapid development and testing with minimal dependencies. The focus is on demonstrating core functionality quickly without complex infrastructure setup. Data is stored in-memory for simplicity, making the application ready to run immediately without database configuration.
 
@@ -29,10 +29,14 @@ This project focuses on developing the following skills:
 ## Technology Stack
 
 ### Backend
+- **Framework:** Spring Boot 3.2.1
 - **Language:** Java
 - **JDK Version:** 21 (Amazon Corretto)
-- **Database:** In-Memory Storage (HashMap-based or H2 in-memory mode)
-- **Authentication:** Token-based (JWT or custom token implementation)
+- **Database:** H2 In-Memory Database
+- **Authentication:** Token-based (JWT)
+- **Security:** Spring Security
+- **Build Tool:** Maven
+- **Dependencies:** Spring Web, Spring Data JPA, Spring Security, Vaadin, JWT (jjwt)
 - **Approach:** Minimal dependencies for quick POC development
 
 ### Frontend
