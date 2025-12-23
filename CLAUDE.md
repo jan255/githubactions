@@ -298,7 +298,7 @@ The frontend is built using the Vaadin framework, a Java-based web framework for
 
 ### GitHub Project Management
 - **Project Name:** Prototyp projektu nr 1
-- **Project Type:** GitHub Project Board
+- **Project Type:** GitHub Project Board (Kanban)
 - **Issue Management:** Every single issue MUST be linked to this GitHub project
 - **Workflow:** All tasks, features, and bugs should be tracked through issues in this project
 
@@ -307,7 +307,24 @@ When creating new issues:
 1. Create the issue with appropriate title and description
 2. Link the issue to the "Prototyp projektu nr 1" GitHub project
 3. Add relevant labels (feature, bug, enhancement, documentation, etc.)
-4. Set appropriate status in the project board
+4. **Set status to "Backlog" in the Kanban board** - All new issues MUST start in Backlog status
+5. Issues will be moved through the Kanban workflow as work progresses
+
+**Kanban Workflow:**
+- **Backlog** - All new issues start here (required initial status)
+- Issues move through columns as development progresses
+- Only add issues with Backlog status initially
+
+**Issue Dependencies & Blocking:**
+Issues can have relationships with other issues:
+- **Blocked by** - This issue is blocked by another issue and cannot be worked on
+- **Blocking** - This issue is blocking another issue from being started
+
+**Rules:**
+- **CRITICAL:** You CANNOT work on an issue that is marked as "blocked by" another issue
+- The blocking issue must be completed first before work can begin on the blocked issue
+- Always check issue dependencies before starting work
+- Update blocking relationships as issues are completed
 
 **Issue Templates:**
 All issues should include:
@@ -315,6 +332,7 @@ All issues should include:
 - Acceptance criteria or expected behavior
 - Reference to the GitHub project: "Prototyp projektu nr 1"
 - Any relevant technical details or dependencies
+- Any blocking or blocked-by relationships with other issues
 
 ## Getting Started
 
