@@ -1,0 +1,317 @@
+# todolistai - RESTful Todo List API
+
+## Project Information
+
+**Repository:** https://github.com/jan255/todolistai
+**Type:** Java RESTful API Application (JDK 21 / Corretto)
+**Status:** Prototype (Project Prototype Nr 1)
+**Created:** December 20, 2025
+
+## Project Description
+
+A RESTful API to allow users to manage their to-do list with complete user authentication and authorization. This project goes beyond basic CRUD operations by implementing secure user management, token-based authentication, and proper access control.
+
+## Learning Goals
+
+This project focuses on developing the following skills:
+- **User Authentication** - Registration and login with token generation
+- **Schema Design and Databases** - Proper data modeling for users and todos
+- **RESTful API Design** - Standard REST endpoints and HTTP methods
+- **CRUD Operations** - Complete Create, Read, Update, Delete functionality
+- **Error Handling** - Proper validation and error responses
+- **Security** - Password hashing, token authentication, authorization
+
+## Technology Stack
+
+- **Language:** Java
+- **JDK Version:** 21 (Amazon Corretto)
+- **IDE:** IntelliJ IDEA
+- **Version Control:** Git/GitHub
+- **Database:** TBD (PostgreSQL, MySQL, or H2 recommended)
+- **Authentication:** Token-based (JWT or custom token implementation)
+
+## API Endpoints
+
+### User Management
+
+#### User Registration
+**Endpoint:** `POST /register`
+
+**Request Body:**
+```json
+{
+  "name": "John Doe",
+  "email": "john@doe.com",
+  "password": "password"
+}
+```
+
+**Behavior:**
+- Validate the provided details
+- Ensure email is unique
+- Hash the password before storing
+- Store user details in the database
+
+**Success Response:**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+}
+```
+
+**Notes:** Token can be JWT or a random string for authentication
+
+---
+
+#### User Login
+**Endpoint:** `POST /login`
+
+**Request Body:**
+```json
+{
+  "email": "john@doe.com",
+  "password": "password"
+}
+```
+
+**Behavior:**
+- Validate email and password
+- Authenticate the user
+
+**Success Response:**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+}
+```
+
+---
+
+### Todo Operations (Authenticated)
+
+**Authentication:** All todo endpoints require a valid token in the `Authorization` header.
+
+**Error Responses:**
+- **401 Unauthorized** - Missing or invalid token
+  ```json
+  {
+    "message": "Unauthorized"
+  }
+  ```
+- **403 Forbidden** - User not authorized to access/modify the resource
+  ```json
+  {
+    "message": "Forbidden"
+  }
+  ```
+
+---
+
+#### Create Todo Item
+**Endpoint:** `POST /todos`
+
+**Headers:**
+- `Authorization: <token>`
+
+**Request Body:**
+```json
+{
+  "title": "Buy groceries",
+  "description": "Buy milk, eggs, and bread"
+}
+```
+
+**Success Response:**
+```json
+{
+  "id": 1,
+  "title": "Buy groceries",
+  "description": "Buy milk, eggs, and bread"
+}
+```
+
+---
+
+#### Get Todo Items
+**Endpoint:** `GET /todos?page=1&limit=10`
+
+**Headers:**
+- `Authorization: <token>`
+
+**Query Parameters:**
+- `page` - Page number for pagination
+- `limit` - Number of items per page
+
+**Success Response:**
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "Buy groceries",
+      "description": "Buy milk, eggs, bread"
+    },
+    {
+      "id": 2,
+      "title": "Pay bills",
+      "description": "Pay electricity and water bills"
+    }
+  ],
+  "page": 1,
+  "limit": 10,
+  "total": 2
+}
+```
+
+---
+
+#### Update Todo Item
+**Endpoint:** `PUT /todos/{id}`
+
+**Headers:**
+- `Authorization: <token>`
+
+**Request Body:**
+```json
+{
+  "title": "Buy groceries",
+  "description": "Buy milk, eggs, bread, and cheese"
+}
+```
+
+**Behavior:**
+- Validate user authentication
+- Verify user is the creator of the todo item
+- Return 403 Forbidden if user is not authorized
+
+**Success Response:**
+```json
+{
+  "id": 1,
+  "title": "Buy groceries",
+  "description": "Buy milk, eggs, bread, and cheese"
+}
+```
+
+---
+
+#### Delete Todo Item
+**Endpoint:** `DELETE /todos/{id}`
+
+**Headers:**
+- `Authorization: <token>`
+
+**Behavior:**
+- Validate user authentication
+- Verify user is the creator of the todo item
+- Return 403 Forbidden if user is not authorized
+
+**Success Response:** Status code `204 No Content`
+
+## Key Requirements
+
+### Authentication & Authorization
+- Users must register with name, email, and password
+- Passwords must be hashed before storage
+- Token-based authentication (JWT or custom)
+- Protected endpoints require valid token in Authorization header
+- Users can only modify their own todo items
+
+### Security Features
+- Email uniqueness validation
+- Password hashing
+- Token validation on protected routes
+- Proper HTTP status codes (401 Unauthorized, 403 Forbidden)
+- Input data validation
+
+### Data Management
+- Pagination support for todo lists
+- Filtering capabilities
+- Proper database schema design
+- Data validation on all inputs
+
+## Development Guidelines
+
+### Code Standards
+- Use Java 21 features and best practices
+- Follow RESTful API design principles
+- Implement proper error handling with meaningful messages
+- Write clean, maintainable, and well-documented code
+- Include unit and integration tests
+
+### Security Best Practices
+- Never store passwords in plain text
+- Validate all user inputs
+- Use parameterized queries to prevent SQL injection
+- Implement proper CORS configuration
+- Use HTTPS in production
+
+### Git Workflow
+- Main branch: `main`
+- Commit messages should be clear and descriptive
+- Use meaningful branch names for features
+
+## Getting Started
+
+### Prerequisites
+- JDK 21 (Amazon Corretto recommended)
+- Database (PostgreSQL, MySQL, or H2)
+- IntelliJ IDEA or compatible IDE
+- Git
+- Maven or Gradle (build tool)
+
+### Setup
+```bash
+git clone https://github.com/jan255/todolistai.git
+cd todolistai
+# Configure database connection
+# Build and run the application
+```
+
+## Backlog Management
+
+<!-- BACKLOG.MD MCP GUIDELINES START -->
+
+<CRITICAL_INSTRUCTION>
+
+## BACKLOG WORKFLOW INSTRUCTIONS
+
+This project uses Backlog.md MCP for all task and project management activities.
+
+**CRITICAL GUIDANCE**
+
+- If your client supports MCP resources, read `backlog://workflow/overview` to understand when and how to use Backlog for this project.
+- If your client only supports tools or the above request fails, call `backlog.get_workflow_overview()` tool to load the tool-oriented overview (it lists the matching guide tools).
+
+- **First time working here?** Read the overview resource IMMEDIATELY to learn the workflow
+- **Already familiar?** You should have the overview cached ("## Backlog.md Overview (MCP)")
+- **When to read it**: BEFORE creating tasks, or when you're unsure whether to track work
+
+These guides cover:
+- Decision framework for when to create tasks
+- Search-first workflow to avoid duplicates
+- Links to detailed guides for task creation, execution, and completion
+- MCP tools reference
+
+You MUST read the overview resource to understand the complete workflow. The information is NOT summarized here.
+
+</CRITICAL_INSTRUCTION>
+
+<!-- BACKLOG.MD MCP GUIDELINES END -->
+
+## Contributing
+
+This is a prototype project. Contribution guidelines will be established as the project matures.
+
+## License
+
+License information to be determined.
+
+## Contact
+
+Repository Owner: jan255
+GitHub: https://github.com/jan255
+
+---
+
+**Note:** This is an active prototype project. Documentation will be updated as features are implemented and the project evolves.
