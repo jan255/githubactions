@@ -5,8 +5,41 @@
 **Repository:** https://github.com/jan255/todolistai
 **GitHub Project:** Prototyp projektu nr 1
 **Type:** Spring Boot Full-Stack Application with RESTful API Backend and Vaadin Frontend (JDK 21 / Corretto)
-**Status:** POC/Prototype (Project Prototype Nr 1)
+**Status:** POC/Prototype (Project Prototype Nr 1) - **INITIAL SETUP PHASE**
 **Created:** December 20, 2025
+**Last Updated:** January 3, 2026
+
+## Current Implementation Status
+
+**⚠️ IMPORTANT: This project is in the initial setup phase. Only the project skeleton has been created.**
+
+### ✅ Completed
+- Spring Boot 3.2.1 project structure initialized
+- Maven configuration with all required dependencies (Spring Web, Security, Data JPA, Vaadin, JWT, H2, Lombok)
+- Application configuration (`application.properties`) with H2 database, JWT settings, and Vaadin setup
+- Basic Vaadin frontend directory structure
+- Git repository initialized with proper `.gitignore`
+- Main application class (`TodolistaiApplication.java`)
+
+### ❌ Not Yet Implemented
+- **Domain Entities** - User and Todo entities
+- **Repositories** - JPA repositories for data access
+- **Services** - Business logic layer
+- **Controllers** - REST API endpoints (register, login, todos CRUD)
+- **Security Configuration** - JWT authentication, password encoding, security filters
+- **DTOs** - Request/Response objects for API
+- **Validators** - Input validation logic
+- **Exception Handling** - Global exception handlers
+- **Vaadin Views** - Login, Registration, Todo List UI components
+- **Tests** - Unit and integration tests
+
+### 📋 Next Steps for Implementation
+1. Create domain model (User and Todo entities)
+2. Set up Spring Security with JWT authentication
+3. Implement REST API endpoints
+4. Create Vaadin frontend views
+5. Add comprehensive error handling
+6. Write tests
 
 ## Project Description
 
@@ -279,6 +312,92 @@ The frontend is built using the Vaadin framework, a Java-based web framework for
 - Data validation on all inputs
 - **Note:** Data will be lost on application restart (suitable for POC/testing)
 
+## Codebase Structure
+
+```
+todolistai/
+├── .claude/                    # Claude Code configuration
+│   └── settings.local.json     # Local permissions settings
+├── .git/                       # Git repository
+├── .idea/                      # IntelliJ IDEA configuration
+├── frontend/                   # Vaadin frontend resources
+│   └── index.html              # Main HTML template
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── todolistai/
+│   │   │           ├── TodolistaiApplication.java  # Main Spring Boot application
+│   │   │           ├── config/                      # Configuration classes (to be created)
+│   │   │           ├── controller/                  # REST API controllers (to be created)
+│   │   │           ├── dto/                         # Data Transfer Objects (to be created)
+│   │   │           ├── entity/                      # JPA entities (to be created)
+│   │   │           ├── exception/                   # Custom exceptions (to be created)
+│   │   │           ├── repository/                  # Spring Data JPA repositories (to be created)
+│   │   │           ├── security/                    # Security components (to be created)
+│   │   │           ├── service/                     # Business logic services (to be created)
+│   │   │           └── view/                        # Vaadin views (to be created)
+│   │   └── resources/
+│   │       └── application.properties               # Application configuration
+│   └── test/                                        # Test directory (to be populated)
+├── .gitignore                  # Git ignore rules
+├── CLAUDE.md                   # This file - AI assistant instructions
+├── pom.xml                     # Maven configuration
+└── readme.md                   # Project requirements
+```
+
+### Package Organization Conventions
+
+When implementing features, follow this package structure:
+
+#### `entity` package
+- JPA entity classes annotated with `@Entity`
+- Represents database tables
+- Example: `User.java`, `Todo.java`
+- Use Lombok annotations (`@Data`, `@Entity`, `@Table`, etc.)
+
+#### `dto` package
+- Request and Response objects for API endpoints
+- Separate concerns: `request/` and `response/` subpackages recommended
+- Example: `LoginRequest.java`, `RegisterRequest.java`, `TodoResponse.java`
+- Use validation annotations (`@NotNull`, `@Email`, etc.)
+
+#### `repository` package
+- Spring Data JPA repository interfaces
+- Extend `JpaRepository<Entity, ID>`
+- Example: `UserRepository.java`, `TodoRepository.java`
+
+#### `service` package
+- Business logic layer
+- Interface + Implementation pattern recommended
+- Example: `UserService.java` (interface), `UserServiceImpl.java` (implementation)
+- Annotate implementations with `@Service`
+
+#### `controller` package
+- REST API endpoints
+- Annotate with `@RestController` and `@RequestMapping`
+- Example: `AuthController.java`, `TodoController.java`
+- Handle HTTP requests and return ResponseEntity
+
+#### `security` package
+- JWT utilities, authentication filters, security configuration
+- Example: `JwtUtil.java`, `JwtAuthenticationFilter.java`, `SecurityConfig.java`
+
+#### `config` package
+- Spring configuration classes
+- Example: `SecurityConfig.java`, `WebConfig.java`
+- Annotate with `@Configuration`
+
+#### `exception` package
+- Custom exception classes
+- Global exception handler with `@ControllerAdvice`
+- Example: `ResourceNotFoundException.java`, `GlobalExceptionHandler.java`
+
+#### `view` package
+- Vaadin UI components and views
+- Annotate with `@Route`
+- Example: `LoginView.java`, `TodoListView.java`, `RegisterView.java`
+
 ## Development Guidelines
 
 ### Code Standards
@@ -287,18 +406,31 @@ The frontend is built using the Vaadin framework, a Java-based web framework for
 - Implement proper error handling with meaningful messages
 - Write clean, maintainable, and well-documented code
 - Include unit and integration tests
+- Use Lombok to reduce boilerplate code
+- Follow Spring Boot conventions and best practices
+
+### Naming Conventions
+- **Entities**: Singular nouns (e.g., `User`, `Todo`)
+- **Repositories**: `<Entity>Repository` (e.g., `UserRepository`)
+- **Services**: `<Entity>Service` / `<Entity>ServiceImpl` (e.g., `UserService`, `UserServiceImpl`)
+- **Controllers**: `<Feature>Controller` (e.g., `AuthController`, `TodoController`)
+- **DTOs**: Descriptive names with purpose (e.g., `LoginRequest`, `TodoResponse`)
+- **Vaadin Views**: `<Feature>View` (e.g., `LoginView`, `TodoListView`)
 
 ### Security Best Practices
-- Never store passwords in plain text
-- Validate all user inputs
-- Use parameterized queries to prevent SQL injection
+- Never store passwords in plain text - use BCryptPasswordEncoder
+- Validate all user inputs using Bean Validation annotations
+- Use parameterized queries (JPA handles this automatically)
 - Implement proper CORS configuration
 - Use HTTPS in production
+- JWT secret key must be strong (minimum 256 bits) and stored securely
+- Implement token expiration and validation
 
 ### Git Workflow
 - Main branch: `main`
+- Feature branches: `claude/claude-md-<session-id>` (for Claude Code sessions)
 - Commit messages should be clear and descriptive
-- Use meaningful branch names for features
+- Use meaningful commit messages that explain the "why"
 
 ### GitHub Project Management
 - **Project Name:** Prototyp projektu nr 1
@@ -362,6 +494,258 @@ cd todolistai
 - **Instant run** - Clone, build, and run immediately
 - **Minimal dependencies** - Focus on core functionality without infrastructure complexity
 - **Perfect for POC** - Quick iterations and testing without persistence overhead
+
+### Build and Run Commands
+
+```bash
+# Build the project (clean install)
+mvn clean install
+
+# Run the application
+mvn spring-boot:run
+
+# Run tests
+mvn test
+
+# Build without tests
+mvn clean install -DskipTests
+
+# Access the application
+# - Frontend: http://localhost:8080
+# - H2 Console: http://localhost:8080/h2-console
+#   (JDBC URL: jdbc:h2:mem:todolistdb, User: sa, Password: <empty>)
+```
+
+## AI Assistant Instructions
+
+This section provides specific guidance for AI assistants (like Claude Code) working on this codebase.
+
+### Understanding the Project
+
+1. **Read First**: Before implementing any feature, review:
+   - This CLAUDE.md file (current implementation status, conventions)
+   - `readme.md` (project requirements and API specifications)
+   - `pom.xml` (dependencies and build configuration)
+   - `application.properties` (runtime configuration)
+
+2. **Check Implementation Status**: Always verify what's already implemented by:
+   - Reading the "Current Implementation Status" section above
+   - Exploring the `src/main/java/com/todolistai/` directory
+   - Running `find src -name "*.java"` to see existing files
+
+### Development Workflow for AI Assistants
+
+#### Phase 1: Planning
+1. **Understand the requirement** - Read the user request carefully
+2. **Check for existing code** - Verify what's already implemented
+3. **Plan the implementation** - Identify which packages/classes need to be created or modified
+4. **Consider dependencies** - Determine the order of implementation (e.g., entities before repositories)
+
+#### Phase 2: Implementation
+1. **Follow the layered architecture**:
+   - Start with entities (domain model)
+   - Then repositories (data access)
+   - Then services (business logic)
+   - Then controllers (API endpoints) or views (UI)
+   - Finally, security configuration and exception handling
+
+2. **Create files in the correct package**:
+   - Use the package structure defined in "Package Organization Conventions"
+   - Follow naming conventions strictly
+   - Place files in `src/main/java/com/todolistai/<package>/`
+
+3. **Use proper annotations**:
+   - Entities: `@Entity`, `@Table`, `@Id`, `@GeneratedValue`, `@Column`, etc.
+   - Repositories: `@Repository` (Spring Data JPA adds this automatically)
+   - Services: `@Service`, `@Transactional`
+   - Controllers: `@RestController`, `@RequestMapping`, `@GetMapping`, etc.
+   - Configuration: `@Configuration`, `@Bean`
+   - DTOs: Use validation annotations (`@NotNull`, `@Email`, `@Size`, etc.)
+
+4. **Leverage Lombok**:
+   - Use `@Data`, `@AllArgsConstructor`, `@NoArgsConstructor`, `@Builder` to reduce boilerplate
+   - Use `@Slf4j` for logging
+
+#### Phase 3: Testing and Verification
+1. **After implementation**:
+   - Run `mvn clean install` to verify the code compiles
+   - Run `mvn test` if tests exist
+   - Start the application with `mvn spring-boot:run` and verify it starts without errors
+   - Test the endpoints if implementing REST API
+
+2. **Common issues to check**:
+   - Missing imports
+   - Incorrect package names
+   - Circular dependencies
+   - Security configuration blocking endpoints
+   - Missing `@Transactional` on service methods
+
+### Implementation Priorities
+
+When implementing features, follow this recommended order:
+
+1. **Foundation** (Do this first):
+   ```
+   entity/User.java
+   entity/Todo.java
+   repository/UserRepository.java
+   repository/TodoRepository.java
+   ```
+
+2. **Security Setup**:
+   ```
+   security/JwtUtil.java
+   security/JwtAuthenticationFilter.java
+   config/SecurityConfig.java
+   ```
+
+3. **DTOs**:
+   ```
+   dto/request/RegisterRequest.java
+   dto/request/LoginRequest.java
+   dto/request/TodoRequest.java
+   dto/response/AuthResponse.java
+   dto/response/TodoResponse.java
+   dto/response/TodoListResponse.java
+   ```
+
+4. **Services**:
+   ```
+   service/UserService.java
+   service/UserServiceImpl.java
+   service/TodoService.java
+   service/TodoServiceImpl.java
+   ```
+
+5. **Controllers**:
+   ```
+   controller/AuthController.java
+   controller/TodoController.java
+   ```
+
+6. **Exception Handling**:
+   ```
+   exception/ResourceNotFoundException.java
+   exception/UnauthorizedException.java
+   exception/GlobalExceptionHandler.java
+   ```
+
+7. **Vaadin Views** (After REST API is working):
+   ```
+   view/LoginView.java
+   view/RegisterView.java
+   view/TodoListView.java
+   ```
+
+### Key Design Decisions
+
+#### Authentication Flow
+1. User registers via `/register` endpoint
+2. Password is hashed using BCryptPasswordEncoder
+3. JWT token is generated and returned
+4. User logs in via `/login` endpoint
+5. JWT token is validated on protected endpoints
+6. Token is sent in `Authorization` header as `Bearer <token>`
+
+#### Authorization
+- Users can only access/modify their own todos
+- Check user ownership in service layer before allowing operations
+- Return 403 Forbidden if user attempts to access/modify another user's todo
+
+#### Data Validation
+- Use Bean Validation annotations on DTOs
+- Validate in controller layer using `@Valid` annotation
+- Return 400 Bad Request with validation errors
+
+#### Error Responses
+Follow this format for error responses:
+```json
+{
+  "message": "Error description",
+  "timestamp": "2026-01-03T10:30:00",
+  "status": 400
+}
+```
+
+### Common Patterns to Follow
+
+#### Repository Pattern
+```java
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+    boolean existsByEmail(String email);
+}
+```
+
+#### Service Pattern
+```java
+@Service
+@Transactional
+@RequiredArgsConstructor
+public class UserServiceImpl implements UserService {
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    // Implementation methods
+}
+```
+
+#### Controller Pattern
+```java
+@RestController
+@RequestMapping("/api")
+@RequiredArgsConstructor
+public class AuthController {
+    private final UserService userService;
+
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
+        // Implementation
+    }
+}
+```
+
+### Testing Guidelines
+
+When writing tests:
+- Use `@SpringBootTest` for integration tests
+- Use `@WebMvcTest` for controller tests
+- Use `@DataJpaTest` for repository tests
+- Mock dependencies using `@MockBean`
+- Test both success and error scenarios
+- Test authentication and authorization
+
+### Troubleshooting Tips
+
+**If the application won't start:**
+- Check for syntax errors in Java files
+- Verify all `@Autowired` or constructor-injected dependencies exist
+- Check Spring Security configuration isn't blocking everything
+- Review application.properties for typos
+
+**If endpoints return 401/403:**
+- Verify JWT token is being sent correctly
+- Check SecurityConfig allows the endpoint
+- Verify JwtAuthenticationFilter is processing the token
+- Check user authentication in SecurityContext
+
+**If database errors occur:**
+- Verify entity annotations are correct
+- Check repository methods are properly defined
+- Ensure `@Transactional` is used on service methods
+- Review H2 console to see actual database state
+
+### Important Reminders for AI Assistants
+
+1. **Always check current implementation status** before starting work
+2. **Follow the package structure** exactly as defined
+3. **Use Lombok** to reduce boilerplate code
+4. **Test after implementation** by building and running the project
+5. **Follow Spring Boot best practices** - don't reinvent the wheel
+6. **Keep security in mind** - validate inputs, hash passwords, check authorization
+7. **Update CLAUDE.md** if you make architectural decisions or add new patterns
+8. **Reference the API specification** in readme.md when implementing endpoints
 
 ## Backlog Management
 
