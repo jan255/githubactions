@@ -35,6 +35,19 @@ public class Calculator {
         return result;
     }
 
+    /** Podnoszenie do kwadratu, np. 2 -> 4. */
+    public long square(int value) {
+        return (long) value * value;
+    }
+
+    /** Pierwiastek kwadratowy (odwrotność kwadratu), np. 4 -> 2; liczba nie może być ujemna. */
+    public double squareRoot(int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException("Nie można obliczyć pierwiastka z liczby ujemnej");
+        }
+        return Math.sqrt(value);
+    }
+
     public boolean isEven(int value) {
         return value % 2 == 0;
     }

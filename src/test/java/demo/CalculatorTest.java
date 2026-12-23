@@ -94,6 +94,37 @@ class CalculatorTest {
                 .hasMessage("Wykładnik nie może być ujemny");
     }
 
+    @ParameterizedTest(name = "{index}: {0}^2 -> {1}")
+    @CsvSource({"2, 4", "4, 16", "0, 0", "-3, 9", "100000, 10000000000"})
+    @DisplayName("Powinien podnieść liczbę do kwadratu")
+    void shouldSquareNumber(int value, long expected) {
+        // When
+        long result = calculator.square(value);
+
+        // Then
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @ParameterizedTest(name = "{index}: sqrt({0}) -> {1}")
+    @CsvSource({"4, 2.0", "16, 4.0", "0, 0.0", "1, 1.0", "2, 1.4142135623730951"})
+    @DisplayName("Powinien obliczyć pierwiastek kwadratowy")
+    void shouldCalculateSquareRoot(int value, double expected) {
+        // When
+        double result = calculator.squareRoot(value);
+
+        // Then
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    @DisplayName("Powinien zgłosić wyjątek dla pierwiastka z liczby ujemnej")
+    void shouldThrowExceptionWhenSquareRootOfNegativeNumber() {
+        // When & Then
+        assertThatThrownBy(() -> calculator.squareRoot(-4))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Nie można obliczyć pierwiastka z liczby ujemnej");
+    }
+
     @ParameterizedTest(name = "{index}: {0} -> {1}")
     @CsvSource({"4, true", "0, true", "-2, true", "7, false", "-3, false"})
     @DisplayName("Powinien rozpoznać liczbę parzystą")
