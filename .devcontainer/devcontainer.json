@@ -1,6 +1,7 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu26.04",
   "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
     "ghcr.io/devcontainers/features/java:1": {
       "version": "21",
       "installMaven": true
@@ -15,7 +16,10 @@
         "eamodio.gitlens",
         "vscjava.vscode-java-debug",
         "vscjava.vscode-java-dependency",
-        "vscjava.vscode-java-test"
+        "vscjava.vscode-java-test",
+        "redhat.java",
+        "Anthropic.claude-code",
+        "vscjava.vscode-maven"
       ]
     }
   }
